@@ -182,3 +182,30 @@
 .guide-links span{font-size:13px;color:#a9bbcf;margin-top:5px}
 @media(max-width:800px){.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-two-col{grid-template-columns:1fr;gap:20px}}
 @media(max-width:560px){.learning-grid,.result-meaning-grid,.guide-links{grid-template-columns:1fr}.learning-card{padding:18px}.scanner-section{padding:28px 0}}
+
+
+/* Compact inline icons: keep each icon beside its card heading */
+.learning-card .learning-icon{
+  display:inline-block;
+  width:19px;
+  height:19px;
+  padding:0;
+  margin:0 8px 2px 0;
+  vertical-align:middle;
+  background:transparent;
+  color:#8cc8ff;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  flex:none;
+}
+.learning-card h3{
+  display:inline;
+  vertical-align:middle;
+  margin:0;
+  font-size:17px;
+  line-height:1.45;
+}
+.learning-card p{margin-top:10px}
