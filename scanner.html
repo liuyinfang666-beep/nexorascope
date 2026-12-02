@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wallet & Contract Security Scanner | NexoraScope</title>
-<meta name="description" content="Check public EVM wallet and token contract risk indicators across Ethereum, BNB Chain and Base. No wallet connection or private keys required.">
+<title>Free Crypto Token & Smart Contract Scanner | NexoraScope</title>
+<meta name="description" content="Scan public wallet and token contract addresses on Ethereum, BNB Chain and Base. Review available token risk indicators, owner permissions, approvals and source verification. No wallet connection required.">
 <link rel="canonical" href="https://nexorascope.xyz/scanner.html"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/scanner.css">
 <meta name="robots" content="index,follow">
   <script type="text/javascript">
@@ -32,6 +32,91 @@
 <section class="report-group findings-group"><div class="report-group-heading"><span class="group-kicker">RISK REVIEW</span><h3>Security findings</h3><p class="fine">Indicators returned by the configured checks.</p></div><div id="findingsList" class="findings-list"></div></section>
 <section id="approvalsBlock" class="report-group approvals-block hidden"><div class="report-group-heading"><span class="group-kicker">PERMISSION REVIEW</span><h3>Approval details</h3><p class="fine">Only fields returned by the provider are shown. Blank or missing fields were not supplied.</p><div class="table-scroll"><table><thead><tr><th>Standard</th><th>Token / Collection</th><th>Token contract</th><th>Spender / Operator</th><th>Allowance</th><th>Token ID</th><th>Risk flag</th></tr></thead><tbody id="approvalsBody"></tbody></table></div></section>
 <p id="disclaimer" class="fine report-disclaimer"></p></div></section>
+<section id="scanner-learning-hub" class="scanner-section scanner-learning">
+  <div class="wrap">
+    <div class="learning-heading">
+      <div class="eyebrow">RESEARCH BEFORE YOU TRADE</div>
+      <h2>What Can You Check Before Buying a Crypto Token?</h2>
+      <p class="learning-lead">A token's name, price and market activity do not tell the whole story. Review available contract and wallet indicators before interacting with an unfamiliar asset.</p>
+    </div>
+    <div class="learning-grid">
+      <article class="learning-card"><span class="learning-icon" aria-hidden="true">⌕</span><h3>Token risk indicators</h3><p>Review provider-reported token risk signals, including available honeypot indicators. A missing flag is not proof that trading is safe.</p></article>
+      <article class="learning-card"><span class="learning-icon" aria-hidden="true">＋</span><h3>Minting capability</h3><p>Check whether available data reports that additional tokens may be minted. Investigate who controls that capability and how it can be used.</p></article>
+      <article class="learning-card"><span class="learning-icon" aria-hidden="true">⊘</span><h3>Blacklist and pause controls</h3><p>Review reported blacklist and transfer-pause capabilities that could affect whether particular addresses can transfer tokens.</p></article>
+      <article class="learning-card"><span class="learning-icon" aria-hidden="true">⌘</span><h3>Owner permissions</h3><p>Inspect the reported owner address and available information about privileged contract control. An owner address alone does not explain every permission.</p></article>
+      <article class="learning-card"><span class="learning-icon" aria-hidden="true">⇄</span><h3>Wallet token approvals</h3><p>For supported wallet scans, review available ERC-20, ERC-721 and ERC-1155 approval data. NexoraScope does not revoke approvals.</p></article>
+      <article class="learning-card"><span class="learning-icon" aria-hidden="true">✓</span><h3>Contract source verification</h3><p>Review explorer-reported source-verification metadata. Verified source code is easier to inspect, but verification is not a security audit.</p></article>
+    </div>
+  </div>
+</section>
+<section class="scanner-section scanner-howto">
+  <div class="wrap learning-two-col">
+    <div>
+      <div class="eyebrow">QUICK START</div>
+      <h2>How to Use the NexoraScope Scanner</h2>
+      <p class="learning-lead">You can inspect a public address without connecting a wallet or signing a transaction.</p>
+    </div>
+    <ol class="steps-list">
+      <li><strong>Select a network</strong><span>Choose Ethereum, BNB Chain or Base to match the address you want to review.</span></li>
+      <li><strong>Choose Wallet Scan or Contract Scan</strong><span>Use Wallet Scan for wallet-related indicators and available approval data, or Contract Scan for token contract indicators.</span></li>
+      <li><strong>Enter a public 0x address</strong><span>Paste the public wallet or contract address. Never enter a seed phrase, private key or password.</span></li>
+      <li><strong>Run the scan and review findings</strong><span>Read each warning, provider status and available data. Do not rely on a score or a single green result alone.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="scanner-section scanner-results-guide">
+  <div class="wrap">
+    <div class="learning-heading">
+      <div class="eyebrow">READ THE REPORT</div>
+      <h2>How to Understand Your Scan Results</h2>
+      <p class="learning-lead">NexoraScope presents automated findings from configured providers and direct chain checks where supported. Each result applies only to the specific check shown.</p>
+    </div>
+    <div class="result-meaning-grid">
+      <div class="meaning-item"><strong class="meaning-good">Good</strong><p>No positive flag was returned for that particular check, or the reported information met that check's expected condition. It is not a guarantee of safety.</p></div>
+      <div class="meaning-item"><strong class="meaning-warn">Warn</strong><p>A reported capability or condition deserves further review, such as possible minting capability or an active owner control.</p></div>
+      <div class="meaning-item"><strong class="meaning-neutral">Neutral</strong><p>Informational data is available, but the finding itself is not a positive or negative security verdict.</p></div>
+      <div class="meaning-item"><strong>Complete / Partial</strong><p>These labels describe scan or provider completion according to the scanner's status rules. Complete does not mean every possible risk was checked.</p></div>
+    </div>
+    <div class="score-explainer"><h3>What does the Indicator Score mean?</h3><p>The Indicator Score summarizes weighted automated indicators available to the scanner. It is not an audit grade, a probability of loss, or a guarantee that a wallet or token is safe. Review the individual findings and provider status instead of relying on the number alone.</p></div>
+    <p class="fine learning-caveat">Provider coverage can vary. A request may succeed while some expected data is absent or cannot be parsed. Missing, unavailable or incomplete data must never be interpreted as proof that no risk exists.</p>
+  </div>
+</section>
+<section class="scanner-section scanner-networks">
+  <div class="wrap">
+    <div class="learning-heading">
+      <div class="eyebrow">SUPPORTED EVM NETWORKS</div>
+      <h2>Scan Addresses Across Three Networks</h2>
+      <p class="learning-lead">Select the same network where the wallet or contract address exists. Results depend on the supported checks and third-party provider coverage for each network.</p>
+    </div>
+    <div class="network-pills"><span>Ethereum</span><span>BNB Chain</span><span>Base</span></div>
+  </div>
+</section>
+<section class="scanner-section scanner-faq">
+  <div class="wrap">
+    <div class="learning-heading"><div class="eyebrow">COMMON QUESTIONS</div><h2>Crypto Token Scanner FAQ</h2></div>
+    <div class="faq-list">
+      <details><summary>Is NexoraScope free to use?</summary><p>The public scanner is available on the NexoraScope website. The checks and data shown depend on supported networks and third-party provider availability.</p></details>
+      <details><summary>Do I need to connect my wallet?</summary><p>No. Enter a public wallet or contract address. The scanner does not require a wallet connection, signature, private key or recovery phrase.</p></details>
+      <details><summary>Can a verified smart contract still be risky?</summary><p>Yes. Explorer source verification means source code is published and verified according to the explorer's process. It does not mean the code has passed a security audit or is free from risky permissions.</p></details>
+      <details><summary>Does a high Indicator Score guarantee that a token is safe?</summary><p>No. The score summarizes available automated indicators. It cannot identify every vulnerability, malicious behavior, market risk or off-chain risk.</p></details>
+      <details><summary>Can a token owner mint more tokens?</summary><p>Some token contracts report minting capabilities. Review the scan findings and investigate which address or role controls the capability. The scanner's available indicators may not reveal every control path.</p></details>
+      <details><summary>Does NexoraScope revoke token approvals?</summary><p>No. Wallet scans display available approval data. NexoraScope does not revoke permissions or submit blockchain transactions.</p></details>
+      <details><summary>Which networks does the scanner support?</summary><p>The scanner currently offers Ethereum, BNB Chain and Base.</p></details>
+      <details><summary>Does a scan replace a professional smart contract audit?</summary><p>No. NexoraScope provides automated indicators and selected on-chain information. It is not a full manual security review or a professional audit.</p></details>
+    </div>
+  </div>
+</section>
+<section class="scanner-section scanner-guides">
+  <div class="wrap">
+    <div class="learning-heading"><div class="eyebrow">KEEP LEARNING</div><h2>Explore More Token Security Guides</h2><p class="learning-lead">Learn how common token permissions and wallet approvals work before interacting with a contract.</p></div>
+    <div class="guide-links">
+      <a href="how-to-check-token-approvals-ethereum.html"><strong>How to Check Token Approvals on Ethereum</strong><span>Understand token allowances and spender permissions.</span></a>
+      <a href="revoke-ethereum-token-approvals.html"><strong>How to Revoke Ethereum Token Approvals</strong><span>Learn how to review and revoke permissions using a suitable wallet or explorer tool.</span></a>
+      <a href="can-token-contract-freeze-your-tokens.html"><strong>Can a Token Contract Freeze Your Tokens?</strong><span>Understand blacklist and transfer-pause capabilities.</span></a>
+      <a href="does-renouncing-ownership-make-token-safe.html"><strong>Does Renouncing Ownership Make a Token Safe?</strong><span>Learn why renouncing ownership does not automatically remove every control.</span></a>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="wrap"><strong>NEXORASCOPE · SEE BEYOND THE NUMBERS</strong><p>General educational information only. Not personalized investment, legal or tax advice. Automated results are not an audit and do not execute transactions.</p><p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="blog.html">Blog</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="wallet-security.html">Wallet Security</a> · <a href="token-approval.html">Token Approvals</a></p><p>Never share passwords, private keys or recovery phrases. © 2026 NexoraScope.</p></div></footer>
 <script src="assets/scanner.js" defer></script>
