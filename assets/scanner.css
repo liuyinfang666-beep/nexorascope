@@ -209,3 +209,38 @@
   line-height:1.45;
 }
 .learning-card p{margin-top:10px}
+
+
+/* High-contrast feature icons */
+.learning-card .learning-icon{
+  display:inline-grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:42px;
+  height:42px;
+  padding:10px;
+  margin:0 11px 0 0;
+  vertical-align:middle;
+  border:1px solid rgba(91,190,255,.72);
+  border-radius:12px;
+  background:linear-gradient(145deg,#15517a 0%,#123b68 55%,#202d69 100%);
+  color:#e4f7ff;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  filter:drop-shadow(0 3px 8px rgba(0,170,255,.22));
+  flex:none;
+}
+.learning-card h3{
+  display:inline;
+  vertical-align:middle;
+  margin:0;
+  font-size:17px;
+  line-height:1.4;
+}
+.learning-card p{margin-top:12px}
+@media(max-width:560px){
+  .learning-card .learning-icon{width:40px;height:40px;padding:9px;margin-right:9px}
+}
