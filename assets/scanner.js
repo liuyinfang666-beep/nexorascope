@@ -29,6 +29,10 @@
       tab.setAttribute("aria-pressed", String(active));
     });
     scanButton.textContent = mode === "wallet" ? "Run wallet scan" : "Run contract scan";
+    document.getElementById("addressLabel").textContent = mode === "wallet" ? "Public wallet address" : "Token contract address";
+    document.getElementById("scanModeHelp").textContent = mode === "wallet"
+      ? "Wallet scan: enter a public wallet address to review available address risk indicators and token approval data."
+      : "Contract scan: enter a token smart contract address to review available token risk indicators, permissions and source-verification metadata.";
   }));
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
