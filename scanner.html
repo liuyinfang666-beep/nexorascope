@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Crypto Token & Smart Contract Scanner | NexoraScope</title>
-<meta name="description" content="Scan public wallet and token contract addresses on Ethereum, BNB Chain and Base. Review available token risk indicators, owner permissions, approvals and source verification. No wallet connection required.">
+<title>Free Smart Contract & Wallet Scanner | NexoraScope</title>
+<meta name="description" content="Use NexoraScope’s free multi-chain smart contract and wallet scanner to review public addresses on Ethereum, BNB Chain and Base. Check token risk indicators, contract permissions and wallet approvals—no wallet connection required.">
 <link rel="canonical" href="https://nexorascope.xyz/scanner.html"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/scanner.css">
 <meta name="robots" content="index,follow">
   <script type="text/javascript">
@@ -17,14 +17,14 @@
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brandMark">N</span>NEXORA<span>SCOPE</span></a><nav><a href="scanner.html">Live Scanner</a><a href="wallet-security.html">Wallet Guide</a><a href="token-approval.html">Token Approvals</a><a href="crypto-scams.html">Scam Prevention</a></nav><a class="btn" href="index.html">Home</a></div></header>
 <main id="main-content">
-<section class="scanner-hero"><div class="wrap"><div class="eyebrow">PUBLIC-ADDRESS SECURITY CHECK</div><h1>Wallet & Contract <em>Scanner</em></h1><p class="lead">Review provider-reported security indicators for an EVM address. No wallet connection, signature, private key or recovery phrase is needed.</p><p class="fine">Ethereum · BNB Chain · Base · Results depend on third-party provider coverage and availability.</p></div></section>
+<section class="scanner-hero"><div class="wrap"><div class="eyebrow">PUBLIC-ADDRESS SECURITY CHECK</div><h1>Free Smart Contract & Wallet <em>Scanner</em></h1><p class="lead">Scan a public wallet address or token smart contract on Ethereum, BNB Chain or Base. Review available token risk indicators, contract permissions, source-verification metadata and wallet approvals—without connecting a wallet.</p><p class="fine">Ethereum · BNB Chain · Base · Results depend on third-party provider coverage and availability.</p></div></section>
 <section class="scanner-section"><div class="wrap scanner-layout">
 <div class="panel scan-form-panel"><div class="scan-tabs" role="group" aria-label="Scan type"><button type="button" class="scan-tab active" data-mode="wallet" aria-pressed="true">Wallet scan</button><button type="button" class="scan-tab" data-mode="contract" aria-pressed="false">Contract scan</button></div>
 <form id="scanForm"><label for="chainId">Network</label><select id="chainId" class="field" required><option value="1">Ethereum</option><option value="56">BNB Chain</option><option value="8453">Base</option></select><label for="address">Public wallet or contract address</label><input id="address" class="field" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…" maxlength="42" required aria-describedby="addressHelp"><p id="addressHelp" class="fine">Enter a public 0x address only. Never enter a seed phrase, private key or password.</p><button id="scanButton" class="btn scan-submit" type="submit">Run security scan</button><p class="fine">Submitting an address sends it to NexoraScope's security Worker and the configured third-party providers.</p></form>
 <div id="scanError" class="scan-error hidden" role="alert"></div>
 <div id="scanProgress" class="scan-progress scan-progress-modal hidden" role="dialog" aria-modal="true" aria-labelledby="scanProgressTitle" aria-describedby="scanProgressDetail"><div class="scan-progress-head"><span class="scan-spinner" aria-hidden="true"></span><div><strong id="scanProgressTitle">Preparing security scan…</strong><p id="scanProgressDetail">Connecting to security providers. This may take a little while.</p></div></div><div class="scan-progress-track"><span></span></div><p class="scan-progress-foot">Please keep this page open. Do not submit the same scan again while it is running.</p></div>
 </div>
-<div class="panel scan-intro"><h2>What this scanner checks</h2><ul><li>Wallet: malicious-address indicators and ERC-20 / ERC-721 / ERC-1155 approval data.</li><li>Contract: token risk indicators and explorer source-verification metadata.</li><li>Provider status: successful, rate-limited, authentication, quota or unavailable responses.</li></ul><p class="fine">A missing result is not a clean bill of health. This tool does not revoke permissions or guarantee that an address or contract is safe.</p></div>
+<div class="panel scan-intro"><h2>Multi-Chain Smart Contract and Wallet Security Checks</h2><ul><li>Wallet: malicious-address indicators and ERC-20 / ERC-721 / ERC-1155 approval data.</li><li>Contract: token risk indicators and explorer source-verification metadata.</li><li>Provider status: successful, rate-limited, authentication, quota or unavailable responses.</li></ul><p class="fine">A missing result is not a clean bill of health. This tool does not revoke permissions or guarantee that an address or contract is safe.</p></div>
 </div></section>
 <section id="resultsSection" class="scanner-section hidden"><div class="wrap"><div class="results-heading"><div><div class="eyebrow">SCAN REPORT</div><h2>Results</h2><p id="resultMeta" class="fine"></p></div><div id="overallBadge" class="status-badge">Waiting</div></div>
 <div class="score-panel panel score-highlight"><div><span class="fine">Indicator score</span><strong id="scoreValue">—</strong><p id="scoreDescription" class="fine">Insufficient data</p></div><div><span class="fine">Important</span><p class="score-note">This is an indicator summary, not a probability, audit grade or guarantee of safety.</p></div></div>
@@ -36,8 +36,8 @@
   <div class="wrap">
     <div class="learning-heading">
       <div class="eyebrow">RESEARCH BEFORE YOU TRADE</div>
-      <h2>What Can You Check Before Buying a Crypto Token?</h2>
-      <p class="learning-lead">A token's name, price and market activity do not tell the whole story. Review available contract and wallet indicators before interacting with an unfamiliar asset.</p>
+      <h2>What to Check Before Interacting With a Smart Contract or Crypto Token</h2>
+      <p class="learning-lead">A token’s name, price and market activity do not tell the whole story. A smart contract scanner can help you review available token risk indicators, privileged permissions and wallet approval data before interacting with an unfamiliar asset.</p>
     </div>
     <div class="learning-grid">
       <article class="learning-card"><svg class="learning-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6"/></svg><h3>Token risk indicators</h3><p>Review provider-reported token risk signals, including available honeypot indicators. A missing flag is not proof that trading is safe.</p></article>
@@ -53,7 +53,7 @@
   <div class="wrap learning-two-col">
     <div>
       <div class="eyebrow">QUICK START</div>
-      <h2>How to Use the NexoraScope Scanner</h2>
+      <h2>How to Use This Multi-Chain Smart Contract and Wallet Scanner</h2>
       <p class="learning-lead">You can inspect a public address without connecting a wallet or signing a transaction.</p>
     </div>
     <ol class="steps-list">
@@ -85,16 +85,18 @@
   <div class="wrap">
     <div class="learning-heading">
       <div class="eyebrow">SUPPORTED EVM NETWORKS</div>
-      <h2>Scan Addresses Across Three Networks</h2>
-      <p class="learning-lead">Select the same network where the wallet or contract address exists. Results depend on the supported checks and third-party provider coverage for each network.</p>
+      <h2>Multi-Chain Scanner for Ethereum, BNB Chain and Base</h2>
+      <p class="learning-lead">NexoraScope currently supports public wallet and token contract checks on Ethereum, BNB Chain and Base. Select the network where the address exists; available checks and third-party data coverage can differ by network.</p>
     </div>
     <div class="network-pills"><span>Ethereum</span><span>BNB Chain</span><span>Base</span></div>
   </div>
 </section>
 <section class="scanner-section scanner-faq">
   <div class="wrap">
-    <div class="learning-heading"><div class="eyebrow">COMMON QUESTIONS</div><h2>Crypto Token Scanner FAQ</h2></div>
+    <div class="learning-heading"><div class="eyebrow">COMMON QUESTIONS</div><h2>Smart Contract and Wallet Scanner FAQ</h2></div>
     <div class="faq-list">
+      <details><summary>What is a smart contract scanner?</summary><p>A smart contract scanner reviews selected on-chain information and available provider-reported indicators for a contract address. NexoraScope displays supported token risk signals, contract permission information and source-verification metadata; it is not a full security audit.</p></details>
+      <details><summary>Can I use NexoraScope as a blockchain wallet checker?</summary><p>You can enter a public wallet address to review available malicious-address indicators and ERC-20, ERC-721 and ERC-1155 approval data on supported networks. Never enter a private key, password or recovery phrase.</p></details>
       <details><summary>Is NexoraScope free to use?</summary><p>The public scanner is available on the NexoraScope website. The checks and data shown depend on supported networks and third-party provider availability.</p></details>
       <details><summary>Do I need to connect my wallet?</summary><p>No. Enter a public wallet or contract address. The scanner does not require a wallet connection, signature, private key or recovery phrase.</p></details>
       <details><summary>Can a verified smart contract still be risky?</summary><p>Yes. Explorer source verification means source code is published and verified according to the explorer's process. It does not mean the code has passed a security audit or is free from risky permissions.</p></details>
