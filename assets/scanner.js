@@ -40,21 +40,43 @@
   }[ch]));
 
   const statusText = status => ({
-    success:"Success",
+    success:"Data received",
     pending:"In progress",
-    partial:"Partial",
+    partial:"Incomplete",
     rate_limited:"Rate limited",
-    auth_error:"Authentication error",
-    quota_exceeded:"Quota exceeded",
+    auth_error:"Authentication issue",
+    quota_exceeded:"Quota reached",
     unavailable:"Unavailable",
-    error:"Request error",
-    unknown:"Unknown"
-  }[status] || status || "Unknown");
+    error:"Request failed",
+    not_applicable:"Not required",
+    unknown:"Unknown status"
+  }[status] || status || "Unknown status");
+
+  const providerName = key => {
+    const name = String(key || "Unknown source")
+      .replaceAll("_", " ")
+      .replace(/\\b\w/g, letter => letter.toUpperCase());
+    return name.replace(/Erc20/g, "ERC-20").replace(/Erc721/g, "ERC-721").replace(/Erc1155/g, "ERC-1155");
+  };
+
+  const findingType = level => ({
+    bad:"Risk flag",
+    warn:"Review recommended",
+    good:"No flag returned",
+    neutral:"Information"
+  }[level] || "Review");
 
   function renderReport(data) {
     results.classList.remove("hidden");
     document.getElementById("resultMeta").textContent =
-      `${data.chain || chainInput.options[chainInput.selectedIndex].text} · ${data.mode} · ${data.target} · ${new Date(data.checkedAt).toLocaleString()}`;
+      `${data.chain || chainInput.options[chainInput.selectedIndex].text} · ${data.mode === "wallet" ? "Wallet scan" : "Contract scan"} · ${data.target} · ${new Date(data.checkedAt).toLocaleString()}`;
+
+    document.getElementById("overallStatusDetail").textContent =
+      data.overallStatus === "complete"
+        ? "All required provider checks completed. This does not mean every possible risk was checked."
+        : data.overallStatus === "partial"
+          ? "Some provider checks or approval data are incomplete. Treat missing results as unknown, not safe."
+          : "No usable provider result was returned. This scan cannot support a safety conclusion.";
 
     const badge = document.getElementById("overallBadge");
     badge.className = `status-badge ${data.overallStatus || "unavailable"}`;
@@ -66,11 +88,9 @@
 
     const scoreUnavailable = data.score === null || data.score === undefined;
     const scoreHeading = document.querySelector(".score-panel > div:first-child > span.fine");
-    if (scoreHeading) {
-      scoreHeading.textContent = scoreUnavailable ? "Insufficient data" : "Indicator score";
-    }
+    if (scoreHeading) scoreHeading.textContent = "Indicator score";
     document.getElementById("scoreValue").textContent =
-      scoreUnavailable ? "" : `${data.score}/100`;
+      scoreUnavailable ? "—" : `${data.score}/100`;
     document.getElementById("scoreDescription").textContent =
       data.score === null || data.score === undefined
         ? "Insufficient data — required provider checks were not completed."
@@ -82,13 +102,23 @@
 
     const providerGrid = document.getElementById("providerGrid");
     providerGrid.innerHTML = Object.entries(data.providers || {}).map(([key, p]) =>
-      `<div class="provider-card"><strong>${escapeHtml(key.replaceAll("_"," "))}</strong><span class="provider-state ${escapeHtml(p.status)}">${escapeHtml(statusText(p.status))}</span><p>${escapeHtml(p.message || "")}${p.httpStatus ? ` · HTTP ${escapeHtml(p.httpStatus)}` : ""}${p.cache ? ` · cache: ${escapeHtml(p.cache)}` : ""}</p>${p.checkedCount !== undefined ? `<p>Successful checks: ${escapeHtml(p.checkedCount)} · Failed: ${escapeHtml(p.failedCount || 0)} · Candidates: ${escapeHtml(p.candidateCount || 0)}</p>` : ""}</div>`
-    ).join("") || `<div class="provider-card">Provider status was not supplied.</div>`;
+      `<div class="provider-card">
+        <strong>${escapeHtml(providerName(key))}</strong>
+        <span class="provider-state ${escapeHtml(p.status)}">${escapeHtml(statusText(p.status))}</span>
+        <p>${escapeHtml(p.message || "No additional source details were supplied.")}${p.httpStatus ? ` · HTTP ${escapeHtml(p.httpStatus)}` : ""}${p.cache ? ` · Cache: ${escapeHtml(p.cache)}` : ""}</p>
+        ${p.checkedCount !== undefined ? `<p>Checks completed: ${escapeHtml(p.checkedCount)} · Failed: ${escapeHtml(p.failedCount || 0)} · Candidates: ${escapeHtml(p.candidateCount || 0)}</p>` : ""}
+      </div>`
+    ).join("") || `<div class="provider-card">No provider status was supplied. Treat the related checks as unknown.</div>`;
 
     const findings = Array.isArray(data.findings) ? data.findings : [];
-    document.getElementById("findingsList").innerHTML = findings.map(f =>
-      `<article class="finding ${escapeHtml(f.level || "neutral")}"><h4>${escapeHtml(f.title)}</h4><p>${escapeHtml(f.detail)}</p></article>`
-    ).join("") || `<article class="finding neutral"><p>No findings were returned. This is not evidence of safety.</p></article>`;
+    document.getElementById("findingsList").innerHTML = findings.map(f => {
+      const level = ["bad","warn","good","neutral"].includes(f.level) ? f.level : "neutral";
+      return `<article class="finding ${level}">
+        <span class="finding-label ${level}">${escapeHtml(findingType(level))}</span>
+        <h4>${escapeHtml(f.title)}</h4>
+        <p>${escapeHtml(f.detail)}</p>
+      </article>`;
+    }).join("") || `<article class="finding neutral"><span class="finding-label neutral">No data returned</span><p>No findings were returned by the available checks. Review provider status above; missing or unavailable checks do not confirm that an address is safe.</p></article>`;
 
     const approvals = Array.isArray(data.approvals) ? data.approvals : [];
     const block = document.getElementById("approvalsBlock");
@@ -108,7 +138,7 @@
                     : "No provider risk flag returned";
           return `<tr><td>${escapeHtml(a.standard)}</td><td>${escapeHtml(a.tokenName || a.tokenSymbol || a.token || a.symbol || "Unknown token")}${a.tokenSymbol && a.tokenName ? ` (${escapeHtml(a.tokenSymbol)})` : ""}</td><td>${escapeHtml(a.tokenAddress || "—")}</td><td>${escapeHtml(a.spenderName || "Unknown spender")}<br><small>${escapeHtml(a.spender || "—")}</small></td><td>${escapeHtml(a.allowance || (a.rawCurrentAllowance ? "Raw value only (decimals unavailable)" : "—"))}</td><td>${escapeHtml(a.tokenId || "—")}</td><td>${reviewText}</td></tr>`;
         }).join("")
-      : `<tr><td colspan="7">No parseable approval detail was returned. This does not prove that no approvals exist.</td></tr>`;
+      : `<tr><td colspan="7">No approval rows could be displayed from the returned data. This does not confirm that the wallet has no approvals.</td></tr>`;
 
     document.getElementById("disclaimer").textContent =
       data.disclaimer || "Automated indicators only; not an audit or guarantee.";
