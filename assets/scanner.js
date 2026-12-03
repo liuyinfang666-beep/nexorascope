@@ -142,6 +142,19 @@
 
     document.getElementById("disclaimer").textContent =
       data.disclaimer || "Automated indicators only; not an audit or guarantee.";
+
+    const walletScan = data.mode === "wallet";
+    document.getElementById("nextStepsTitle").textContent = walletScan
+      ? "Review wallet permissions and security"
+      : "Investigate the token contract further";
+    document.getElementById("nextStepsDescription").textContent = walletScan
+      ? "Check what token approvals mean, learn how to review spender permissions, and strengthen your wallet security practices."
+      : "Learn how to assess a token before buying and understand contract controls that may affect transfers.";
+    document.getElementById("walletNextGuide").classList.toggle("hidden", !walletScan);
+    document.getElementById("walletSecondGuide").classList.toggle("hidden", !walletScan);
+    document.getElementById("contractNextGuide").classList.toggle("hidden", walletScan);
+    document.getElementById("contractSecondGuide").classList.toggle("hidden", walletScan);
+
     results.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
