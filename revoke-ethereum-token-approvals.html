@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to Revoke a Token Approval on Ethereum Safely | NexoraScope</title>
-  <meta name="description" content="Learn how to revoke a token approval on Ethereum, review the spender and allowance, check gas fees, and verify the transaction safely.">
+  <title>How to Revoke Token Approvals: Ethereum Guide & Safety Checks | NexoraScope</title>
+  <meta name="description" content="Learn how to revoke token approvals safely. Review ERC-20 allowances, identify spenders, understand gas fees and verify confirmed permission changes on Ethereum.">
   <link rel="canonical" href="https://nexorascope.xyz/revoke-ethereum-token-approvals.html">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="How to Revoke a Token Approval on Ethereum Safely">
-  <meta property="og:description" content="A practical guide to revoking an Ethereum token approval, checking the spender and allowance, and verifying the transaction safely.">
+  <meta property="og:title" content="How to Revoke Token Approvals: Ethereum Guide & Safety Checks">
+  <meta property="og:description" content="A practical guide to revoking token approvals, checking spenders and allowances, and verifying permission changes safely on Ethereum.">
   <meta property="og:url" content="https://nexorascope.xyz/revoke-ethereum-token-approvals.html">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="How to Revoke Token Approvals: Ethereum Guide & Safety Checks"><meta name="twitter:description" content="Learn how to review ERC-20 allowances, identify spenders, understand gas fees and verify token approval revocations safely.">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"Article",
-    "headline":"How to Revoke a Token Approval on Ethereum Safely",
-    "description":"A practical guide to revoking an Ethereum token approval, checking the spender and allowance, and verifying the transaction safely.",
+    "headline":"How to Revoke Token Approvals: Ethereum Guide & Safety Checks",
+    "description":"Learn how to revoke token approvals safely. Review ERC-20 allowances, identify spenders, understand gas fees and verify confirmed permission changes on Ethereum.",
     "mainEntityOfPage":{"@type":"WebPage","@id":"https://nexorascope.xyz/revoke-ethereum-token-approvals.html"},
     "publisher":{"@type":"Organization","name":"NexoraScope","url":"https://nexorascope.xyz/"},
     "inLanguage":"en"
@@ -46,16 +46,20 @@
   </header>
   <main class="container article-content">
     <p class="eyebrow">ETHEREUM SECURITY · PRACTICAL GUIDE</p>
-    <h1>How to Revoke a Token Approval on Ethereum Safely</h1>
-    <p class="lead">Learn how to revoke a token approval on Ethereum safely: identify the spender, review the allowance, submit the correct on-chain change, and verify that the permission has been updated.</p>
+    <h1>How to Revoke Token Approvals on Ethereum Safely</h1>
+    <p class="lead">Learn how to revoke token approvals on Ethereum: identify the spender, review ERC-20 allowances or NFT permissions, understand gas costs, and verify confirmed on-chain changes.</p>
     <p><strong>Quick answer:</strong> Open a trusted approval checker, find the token and spender permission you want to change, choose the supported revoke or zero-allowance action, review the network and gas fee in your wallet, then verify the confirmed transaction on-chain. Never share your recovery phrase or private key.</p>
-    <p><strong>Important:</strong> NexoraScope is an educational resource. This guide does not connect to wallets, inspect addresses, submit transactions, or revoke permissions for you.</p>
+    <p><strong>Important:</strong> NexoraScope does not connect to wallets or submit revocation transactions. Its separate public-address scanner can display available wallet approval information when supported provider data is available. Coverage may be incomplete; it is not a complete approval audit.</p>
+
+    <h2>What Is a Token Approval and Why Review It?</h2>
+    <p>A token approval is an on-chain permission that allows a smart contract address, known as a spender, to transfer a specified amount of an ERC-20 token on your behalf. NFT standards can also support token-specific or operator-wide permissions. A token approval checker helps you inspect these permissions; it is not the same as a blockchain transaction tracker and does not show a complete history of every transfer.</p>
+    <p>For wallet safety, check the network, token contract, spender address and permission scope. NexoraScope offers a free public-address scanner for Ethereum, BNB Chain and Base. It may show available wallet approval information from its providers. <a href="/scanner.html">Open the free NexoraScope wallet and smart contract scanner</a> to review supported public-address data. Never enter a recovery phrase or private key into a scanner.</p>
 
     <h2>1. Understand what you are revoking</h2>
     <p>For ERC-20 tokens, <code>approve</code> sets an allowance for a spender, and <code>allowance</code> reports the remaining amount that spender may use. An approval is separate from a wallet's connection to a website. Disconnecting a dApp does not itself erase an on-chain allowance.</p>
     <p>NFT permissions are different: ERC-721 and ERC-1155 can use operator approvals that may cover multiple tokens in a collection. Read the permission type and scope before changing it.</p>
 
-    <h2>2. Find the approval using a trusted route</h2>
+    <h2>2. Find and Review Token Approvals Using a Trusted Checker</h2>
     <ol>
       <li>Start from the official website or documentation of your wallet, token project, or blockchain explorer. Type the known domain yourself or use a saved bookmark.</li>
       <li>For Ethereum mainnet, use the <a href="https://etherscan.io/tokenapprovalchecker" target="_blank" rel="noopener noreferrer">official Etherscan Token Approval Checker</a>. Confirm the domain is <code>etherscan.io</code> before connecting a wallet.</li>
@@ -95,8 +99,8 @@
     <p>No. Revocation can limit future use of that permission after the change is confirmed. It cannot reverse completed transfers or guarantee recovery.</p>
     <h3>Should I revoke every approval?</h3>
     <p>Not automatically. Review each spender and the application that depends on it. Revoke permissions you no longer need or cannot verify, while considering pending activity and possible service disruption.</p>
-    <h3>Can NexoraScope scan or revoke my approvals?</h3>
-    <p>No. NexoraScope currently provides educational information only and does not connect to wallets or execute blockchain transactions.</p>
+    <h3>Can NexoraScope check or revoke my wallet approvals?</h3>
+    <p>NexoraScope does not connect to wallets or execute revocation transactions. Its public-address scanner can display approval information when supported provider data is available. Results may be incomplete and should be cross-checked with a trusted on-chain approval checker. You remain responsible for reviewing and signing any revocation through your wallet.</p>
 
     <h2>Official references</h2>
     <ul>
@@ -106,6 +110,7 @@
       <li><a href="https://support.opensea.io/en/articles/8867133-how-can-i-revoke-token-approvals-and-permissions-on-ethereum" rel="noopener noreferrer">OpenSea Help: Revoke token approvals and permissions</a></li>
     </ul>
     <p class="notice">Security information can change as wallets, interfaces, and smart contracts evolve. Verify current instructions with the official provider before signing any transaction.</p>
+    <p><a class="btn" href="/scanner.html">Scan a public wallet address</a></p>
     <p>Related reading: <a href="/how-to-check-token-approvals-ethereum.html">How to Check Token Approvals on Ethereum</a> · <a href="/token-approval.html">Understanding Ethereum token approvals</a> · <a href="/wallet-security.html">Crypto wallet security guide</a> · <a href="/crypto-scams.html">Crypto scam prevention</a></p>
   </main>
   <footer class="site-footer">
